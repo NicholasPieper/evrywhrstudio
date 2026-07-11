@@ -11,8 +11,8 @@
       body: [
         "Before EVRYWHR, we had real jobs (fluorescent lights and all).",
         "Stas was pulling 80-hour weeks as an auditor in SF. Nick was in D.C. trying to protect the oceans through policy. We were tired, but more than that, we both felt there had to be more room in life for travel, curiosity, creativity, and work that moved people.",
-        "Then Stas got her green card, and we finally took the trip we'd been dreaming about for years — 10 countries over 3 continents in 3 months. And we figured, why not film the whole thing? We had no clue what we were doing, but we taught ourselves to shoot, edit, and tell stories as we went. That became GEDE, our travel channel. And somewhere in all those late nights, we realized the part we loved most wasn't just the travel. It was the saying something, finding the story, shaping the feeling: making the point!",
-        "**That's why we built EVRYWHR: a production studio for travel-inspired storytelling rooted in curiosity, place, and perspective.** We're not interested in content that looks nice and says nothing. We make stories that take risks and leave a point of view behind. It's been rough, and we still work crazy hours. But it's our kind of crazy now, and it actually means something :)"
+        "Then Stas got her green card, and we finally took the trip we'd been dreaming about for years — 10 countries over 3 continents in 3 months. And we figured, why not film the whole thing? We had no clue what we were doing, but we taught ourselves to shoot, edit, and tell stories as we went. That became GEDE, our travel channel. And somewhere in all those late nights, we realized the part we loved most wasn't just the travel. It was the saying something, finding the story... shaping the feeling.",
+        "**That's why we built EVRYWHR: a production studio for travel-inspired storytelling rooted in curiosity, place, and perspective.** It's been rough, and we still work crazy hours. But it's our kind of crazy now, and it actually means something :)"
       ],
       tag: "origin"
     },
