@@ -20,7 +20,7 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 const DENSITY = { compact: 28, regular: 52, airy: 88 };
 const GRAIN_URL = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-const VIEW_FOR = { "Lore": "lore", "Projects": "projects", "Dispatches": "dispatches", "Work With Us": "work", "Shop": "shop" };
+const VIEW_FOR = { "Lore": "lore", "Projects": "projects", "Photography": "photography", "Dispatches": "dispatches", "Work With Us": "work", "Shop": "shop" };
 
 // Shop is hosted off-site. Set this to the Shopify or Fourthwall store URL when ready.
 // Until then it points home; every "shop" link routes through here.
@@ -386,7 +386,7 @@ function Panel({ t, setTweak }) {
 }
 
 // ---------- URL <-> view routing (so browser Back / Forward buttons work) ----
-const ROUTE_VIEWS = ["home", "projects", "project", "dispatches", "dispatch", "work", "privacy", "terms", "accessibility"];
+const ROUTE_VIEWS = ["home", "projects", "project", "photography", "dispatches", "dispatch", "work", "privacy", "terms", "accessibility"];
 function viewToHash(name, id) {
   if (!name || name === "home") return "home";
   return id ? name + "/" + encodeURIComponent(id) : name;
@@ -476,6 +476,7 @@ function App() {
   else if (view.name === "dispatch") body = <DispatchArticle id={view.id} theme={theme} onBack={() => go("dispatches")} onOpen={(id) => go("dispatch", id)} />;
   else if (view.name === "work") body = <WorkView theme={theme} onNav={go} />;
   else if (view.name === "shop") body = <ShopView theme={theme} onAdd={addToCart} />;
+  else if (view.name === "photography") body = <PortfolioView theme={theme} />;
   else if (view.name === "privacy") body = <LegalView theme={theme} doc="privacy" go={go} />;
   else if (view.name === "terms") body = <LegalView theme={theme} doc="terms" go={go} />;
   else if (view.name === "accessibility") body = <LegalView theme={theme} doc="accessibility" go={go} />;

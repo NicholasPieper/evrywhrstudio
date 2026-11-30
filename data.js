@@ -159,7 +159,7 @@
     { id: "atlas", name: "The Atlas Negroni", kind: "BOOK · IN PROGRESS", coord: "travel-by-cocktail book", blurb: "A travel-by-cocktail book: a new negroni in every city, over a hundred collected so far." }
   ];
 
-  const NAV = ["Lore", "Projects", "Dispatches", "Work With Us", "Shop"];
+  const NAV = ["Lore", "Projects", "Photography", "Dispatches", "Work With Us", "Shop"];
 
   // ---- Theme system ---------------------------------------------------------
   // Blue + green two-colour systems — a green-leaning blue leads, lime/green is the fill.
