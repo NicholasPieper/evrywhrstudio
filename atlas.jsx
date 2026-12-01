@@ -3,11 +3,14 @@
 // Loaded after projects.jsx, before app.jsx.
 
 // ---------------------------------------------------------------------------
-// EDIT ME — paste the Amazon pre-order URL here and the button goes live.
-const ATLAS_AMAZON_URL = "";                       // e.g. "https://www.amazon.com/dp/XXXXXXXXXX"
+// Lulu Direct buy buttons (lulu-buy.js is loaded once in index.html).
+const ATLAS_LULU = [
+  { id: "26c91c91-1a16-4ad5-a947-bbefac9d8f79", caption: "Standard edition" },
+  { id: "c3204f74-2b78-45d2-8d8d-f509bc4cc579", caption: "Deluxe edition" }
+];
 const ATLAS_RELEASE = new Date(2026, 8, 17, 0, 0, 0); // 17 September 2026, local time
 const ATLAS_IG = "https://www.instagram.com/atlasnegroni/";
-const ATLAS_COVER = "assets/cover-atlas.jpg?v=1";
+const ATLAS_COVER = "assets/cover-atlas-book.jpg?v=1";
 
 // Sample spreads. Add more entries and the viewer grows tabs for them automatically.
 const ATLAS_SPREADS = [
@@ -91,28 +94,17 @@ function AtlasCountdown({ theme, compact }) {
   );
 }
 
-function AtlasPreorder({ theme, solid }) {
-  const live = !!ATLAS_AMAZON_URL;
-  const base = {
-    fontFamily: theme.fontMono, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase",
-    textDecoration: "none", padding: "13px 22px", borderRadius: 999, display: "inline-block",
-    transition: "transform .2s ease, filter .2s ease",
-    background: solid ? theme.accent : "transparent",
-    color: solid ? (theme.dark ? "#15130f" : "#faf7f0") : theme.ink,
-    border: solid ? "none" : `1px solid ${theme.line}`,
-    cursor: live ? "pointer" : "not-allowed",
-    opacity: live ? 1 : 0.55
-  };
-  if (live) {
-    return <a className="ev-btn" href={ATLAS_AMAZON_URL} target="_blank" rel="noopener noreferrer"
-      style={base}>Pre-order on Amazon →</a>;
-  }
+function AtlasBuy({ theme }) {
   return (
-    <span style={{ display: "inline-flex", flexDirection: "column", gap: 7 }}>
-      <span style={base} aria-disabled="true">Pre-order on Amazon</span>
-      <span style={{ fontFamily: theme.fontMono, fontSize: 9.5, letterSpacing: "0.14em",
-        textTransform: "uppercase", color: theme.muted, paddingLeft: 4 }}>Link opens soon</span>
-    </span>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
+      {ATLAS_LULU.map((b) => (
+        <div key={b.id} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <lulu-buy-button buy-button-id={b.id} variant="product-preview"></lulu-buy-button>
+          <span style={{ fontFamily: theme.fontMono, fontSize: 10, letterSpacing: "0.14em",
+            textTransform: "uppercase", color: theme.muted, paddingLeft: 2 }}>{b.caption}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -160,29 +152,18 @@ function AtlasMini({ p, theme, onOpen }) {
 function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
   const p = window.EVRYWHR.PROJECTS.find((x) => x.id === "atlas") || {};
   const d = (window.EVRYWHR.PROJECT_DETAIL || {})["atlas"] || {};
-  const [waitlist, setWaitlist] = useState(false);
   const [spread, setSpread] = useState(0);
   const sheet = ATLAS_SPREADS[spread] || ATLAS_SPREADS[0];
   const all = window.EVRYWHR.PROJECTS;
   const channel = all.find((x) => x.seriesRole === "channel");
   const related = [channel, ...all.filter((x) => !x.series && x.id !== "atlas")]
     .filter(Boolean).slice(0, 3);
-  const Modal = window.WaitlistModal;          // defined in projects.jsx
-  const canWaitlist = !!(Modal && d.waitlist);
-
-  const meta = [
-    ["Release", "17 September 2026"],
-    ["Work", d.role || "Book · Photography"],
-    ["Scope", "5 continents · 20+ countries · 10 chapters"]
-  ];
 
   const rule = { border: "none", borderTop: `1px solid ${theme.line}`, margin: 0 };
   const section = { padding: "clamp(46px,6vw,86px) 0 0" };
 
   return (
     <div style={{ padding: "clamp(24px,4vw,46px) var(--pad) 60px" }}>
-      {waitlist && canWaitlist && <Modal theme={theme} cfg={d.waitlist} onClose={() => setWaitlist(false)} />}
-
       <BackLink theme={theme} onClick={onBack} label="All projects" />
 
       {/* ---------------------------------------------------------------- hero */}
@@ -208,45 +189,23 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
             <AtlasCountdown theme={theme} />
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start",
-            marginTop: "clamp(24px,3vw,34px)" }}>
-            <AtlasPreorder theme={theme} solid />
-            {canWaitlist && (
-              <button className="ev-btn" onClick={() => setWaitlist(true)}
-                style={{ fontFamily: theme.fontMono, fontSize: 12, letterSpacing: "0.12em",
-                  textTransform: "uppercase", padding: "13px 22px", borderRadius: 999, cursor: "pointer",
-                  background: "transparent", color: theme.ink, border: `1px solid ${theme.line}` }}>
-                Join the waitlist
-              </button>
-            )}
+          <div style={{ marginTop: "clamp(24px,3vw,34px)" }}>
+            <AtlasBuy theme={theme} />
           </div>
         </div>
 
-        <div className="proj-top-media" style={{ position: "relative" }}>
-          <img src={ATLAS_COVER} alt="Atlas Negroni — a negroni on a salt flat"
-            style={{ width: "100%", height: "auto", display: "block", borderRadius: 3,
+        <div className="proj-top-media" style={{ position: "relative", maxWidth: 520, width: "100%", justifySelf: "center" }}>
+          <img src={ATLAS_COVER} alt="Atlas Negroni book cover — a negroni on a salt flat"
+            style={{ width: "100%", maxWidth: 520, margin: "0 auto", height: "auto", display: "block", borderRadius: 3,
               border: `1px solid ${theme.line}` }} />
           <a href={ATLAS_IG} target="_blank" rel="noopener noreferrer"
-            style={{ position: "absolute", left: 14, bottom: 14, textDecoration: "none",
+            style={{ position: "absolute", left: 14, top: 14, textDecoration: "none",
               fontFamily: theme.fontMono, fontSize: 10.5, letterSpacing: "0.14em", textTransform: "uppercase",
               padding: "8px 14px", borderRadius: 999, background: "rgba(12,14,16,0.55)", color: "#fff",
               backdropFilter: "blur(6px)" }}>
             @atlasnegroni
           </a>
         </div>
-      </div>
-
-      {/* --------------------------------------------------------------- meta */}
-      <div className="meta-row" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20,
-        margin: "clamp(38px,5vw,64px) 0 0", borderTop: `1px solid ${theme.line}`,
-        borderBottom: `1px solid ${theme.line}`, padding: "20px 0" }}>
-        {meta.map(([k, v]) => (
-          <div key={k}>
-            <div style={{ fontFamily: theme.fontMono, fontSize: 10, letterSpacing: "0.14em",
-              textTransform: "uppercase", color: theme.muted, marginBottom: 6 }}>{k}</div>
-            <div style={{ fontFamily: theme.fontBody, fontSize: 15.5, color: theme.ink }}>{v}</div>
-          </div>
-        ))}
       </div>
 
       {/* -------------------------------------------------------- the epigraph */}
@@ -415,19 +374,11 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
             </h2>
             <p style={{ fontFamily: theme.fontBody, fontSize: 16.5, lineHeight: 1.55, color: theme.muted,
               margin: "14px 0 0", textWrap: "pretty" }}>
-              First printing is limited. Join the waitlist and we’ll pour you the first round before it’s
-              anywhere else.
+              First printing is limited. Order the standard or deluxe edition direct from our printer,
+              Lulu.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 24 }}>
-              <AtlasPreorder theme={theme} solid />
-              {canWaitlist && (
-                <button className="ev-btn" onClick={() => setWaitlist(true)}
-                  style={{ fontFamily: theme.fontMono, fontSize: 12, letterSpacing: "0.12em",
-                    textTransform: "uppercase", padding: "13px 22px", borderRadius: 999, cursor: "pointer",
-                    background: "transparent", color: theme.ink, border: `1px solid ${theme.line}` }}>
-                  Join the waitlist
-                </button>
-              )}
+            <div style={{ marginTop: 24 }}>
+              <AtlasBuy theme={theme} />
             </div>
           </div>
           <div style={{ flex: "0 1 auto" }}>
