@@ -8,7 +8,6 @@ const ATLAS_LULU = [
   { id: "26c91c91-1a16-4ad5-a947-bbefac9d8f79", caption: "Standard edition" },
   { id: "c3204f74-2b78-45d2-8d8d-f509bc4cc579", caption: "Deluxe edition" }
 ];
-const ATLAS_RELEASE = new Date(2026, 8, 17, 0, 0, 0); // 17 September 2026, local time
 const ATLAS_IG = "https://www.instagram.com/atlasnegroni/";
 const ATLAS_COVER = "assets/cover-atlas-book.jpg?v=1";
 
@@ -37,62 +36,6 @@ const ATLAS_SPREADS = [
     "@media(max-width:820px){.atlas-hint{display:inline}}";
   document.head.appendChild(s);
 })();
-
-function atlasParts(ms) {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  return {
-    days: Math.floor(s / 86400),
-    hours: Math.floor((s % 86400) / 3600),
-    minutes: Math.floor((s % 3600) / 60),
-    seconds: s % 60
-  };
-}
-
-function AtlasCountdown({ theme, compact }) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-
-  const diff = ATLAS_RELEASE.getTime() - now;
-  const out = diff <= 0;
-  const p = atlasParts(diff);
-  const cells = [["Days", p.days], ["Hours", p.hours], ["Min", p.minutes], ["Sec", p.seconds]];
-
-  if (out) {
-    return (
-      <div style={{ display: "inline-flex", alignItems: "center", gap: 12, padding: "12px 18px",
-        border: `1px solid ${theme.accent}`, borderRadius: 3, background: theme.accentFill }}>
-        <span style={{ fontFamily: theme.fontMono, fontSize: 11, letterSpacing: "0.16em",
-          textTransform: "uppercase", color: theme.ink }}>Out now — 17 September 2026</span>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <div style={{ fontFamily: theme.fontMono, fontSize: 10, letterSpacing: "0.18em",
-        textTransform: "uppercase", color: theme.muted, marginBottom: 10 }}>
-        Last call before release · 17 September 2026
-      </div>
-      <div style={{ display: "flex", gap: compact ? 8 : 10, flexWrap: "wrap" }}>
-        {cells.map(([label, val]) => (
-          <div key={label} style={{ minWidth: compact ? 62 : 76, padding: compact ? "10px 12px" : "14px 16px",
-            background: theme.surface, border: `1px solid ${theme.line}`, borderRadius: 3, textAlign: "center" }}>
-            <div style={{ fontFamily: theme.fontDisplay, fontWeight: 400, lineHeight: 1,
-              fontSize: compact ? 28 : "clamp(30px,3.4vw,44px)", letterSpacing: "-0.02em", color: theme.ink,
-              fontVariantNumeric: "tabular-nums" }}>
-              {String(val).padStart(2, "0")}
-            </div>
-            <div style={{ fontFamily: theme.fontMono, fontSize: 9.5, letterSpacing: "0.16em",
-              textTransform: "uppercase", color: theme.muted, marginTop: 8 }}>{label}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function AtlasBuy({ theme }) {
   return (
@@ -170,7 +113,7 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
       <div className="proj-top" style={{ display: "grid", gridTemplateColumns: "minmax(0,0.95fr) minmax(0,1.05fr)",
         gap: "clamp(28px,5vw,72px)", alignItems: "center", marginTop: "clamp(26px,4vw,52px)" }}>
         <div>
-          <Eyebrow theme={theme}>Book · Releasing 17 September</Eyebrow>
+          <Eyebrow theme={theme}>Book · Out now</Eyebrow>
           <h1 style={{ fontFamily: theme.fontDisplay, fontWeight: 400, fontSize: "clamp(46px,7.4vw,104px)",
             lineHeight: 0.88, margin: "14px 0 0", letterSpacing: "-0.025em" }}>
             Atlas<br /><em style={{ fontStyle: "italic" }}>Negroni</em>
@@ -186,10 +129,6 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
           </p>
 
           <div style={{ marginTop: "clamp(26px,3.2vw,38px)" }}>
-            <AtlasCountdown theme={theme} />
-          </div>
-
-          <div style={{ marginTop: "clamp(24px,3vw,34px)" }}>
             <AtlasBuy theme={theme} />
           </div>
         </div>
@@ -361,16 +300,16 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
         </div>
       </div>
 
-      {/* ------------------------------------------------------------ pre-order */}
+      {/* ---------------------------------------------------------------- order */}
       <div style={{ ...section }}>
         <div style={{ padding: "clamp(28px,4vw,56px)", borderRadius: 4, background: theme.surface,
           border: `1px solid ${theme.line}`, display: "flex", flexWrap: "wrap", gap: "clamp(22px,3vw,48px)",
           alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ flex: "1 1 440px", maxWidth: 620 }}>
-            <Eyebrow theme={theme}>Pre-order</Eyebrow>
+            <Eyebrow theme={theme}>Order</Eyebrow>
             <h2 style={{ fontFamily: theme.fontDisplay, fontWeight: 400, fontSize: "clamp(30px,4vw,52px)",
               lineHeight: 1.0, margin: "12px 0 0", letterSpacing: "-0.02em", textWrap: "balance" }}>
-              One drink. Twenty-odd countries. Out 17 September.
+              One drink. Twenty-odd countries. Out now.
             </h2>
             <p style={{ fontFamily: theme.fontBody, fontSize: 16.5, lineHeight: 1.55, color: theme.muted,
               margin: "14px 0 0", textWrap: "pretty" }}>
@@ -380,9 +319,6 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
             <div style={{ marginTop: 24 }}>
               <AtlasBuy theme={theme} />
             </div>
-          </div>
-          <div style={{ flex: "0 1 auto" }}>
-            <AtlasCountdown theme={theme} compact />
           </div>
         </div>
       </div>
@@ -401,7 +337,7 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
   );
 }
 
-Object.assign(window, { AtlasNegroniPage, AtlasCountdown });
+Object.assign(window, { AtlasNegroniPage });
 
 // Route id === "atlas" to this page by wrapping the generic ProjectDetail.
 // No edit to projects.jsx is needed — this file just has to load after it.
