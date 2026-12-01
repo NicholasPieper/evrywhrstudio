@@ -23,7 +23,7 @@ const GRAIN_URL = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 const VIEW_FOR = { "Lore": "lore", "Projects": "projects", "Photography": "photography", "Dispatches": "dispatches", "Work With Us": "work", "Shop": "shop" };
 
 // Shop is hosted off-site. Set this to the Shopify or Fourthwall store URL when ready.
-// Until then it points home; every "shop" link routes through here.
+// Until then every "shop" link opens the Atlas Negroni book page (#project/atlas).
 const STORE_URL = "";
 
 // ---------- Masthead ---------------------------------------------------------
@@ -420,8 +420,8 @@ function App() {
 
   const go = useCallback((name, id) => {
     if (name === "shop") {
-      if (STORE_URL) window.open(STORE_URL, "_blank", "noopener");
-      return;
+      if (STORE_URL) { window.open(STORE_URL, "_blank", "noopener"); return; }
+      name = "project"; id = "atlas";            // no store yet: Shop goes to the Atlas Negroni book page
     }
     if (name === "lore") {
       setView({ name: "home" });
