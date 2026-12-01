@@ -5,11 +5,10 @@
 // ---------------------------------------------------------------------------
 // Lulu Direct buy buttons (lulu-buy.js is loaded once in index.html).
 const ATLAS_LULU = [
-  { id: "26c91c91-1a16-4ad5-a947-bbefac9d8f79", caption: "Standard edition" },
-  { id: "c3204f74-2b78-45d2-8d8d-f509bc4cc579", caption: "Deluxe edition" }
+  { id: "26c91c91-1a16-4ad5-a947-bbefac9d8f79", caption: "Standard Edition" },
+  { id: "c3204f74-2b78-45d2-8d8d-f509bc4cc579", caption: "Deluxe Edition (Glossy, High Quality Paper)" }
 ];
 const ATLAS_IG = "https://www.instagram.com/atlasnegroni/";
-const ATLAS_COVER = "assets/cover-atlas-book.jpg?v=1";
 
 // Sample spreads. Add more entries and the viewer grows tabs for them automatically.
 const ATLAS_SPREADS = [
@@ -38,13 +37,15 @@ const ATLAS_SPREADS = [
 })();
 
 function AtlasBuy({ theme }) {
+  // Lulu's product-preview card scales with its width up to 360px (294px by default).
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
       {ATLAS_LULU.map((b) => (
-        <div key={b.id} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <lulu-buy-button buy-button-id={b.id} variant="product-preview"></lulu-buy-button>
-          <span style={{ fontFamily: theme.fontMono, fontSize: 10, letterSpacing: "0.14em",
-            textTransform: "uppercase", color: theme.muted, paddingLeft: 2 }}>{b.caption}</span>
+        <div key={b.id} style={{ flex: "1 1 260px", maxWidth: 340, display: "flex", flexDirection: "column", gap: 10 }}>
+          <lulu-buy-button buy-button-id={b.id} variant="product-preview"
+            style={{ display: "block", width: "100%" }}></lulu-buy-button>
+          <span style={{ fontFamily: theme.fontMono, fontSize: 13, lineHeight: 1.45, letterSpacing: "0.1em",
+            textTransform: "uppercase", color: theme.ink, paddingLeft: 2 }}>{b.caption}</span>
         </div>
       ))}
     </div>
@@ -110,7 +111,7 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
       <BackLink theme={theme} onClick={onBack} label="All projects" />
 
       {/* ---------------------------------------------------------------- hero */}
-      <div className="proj-top" style={{ display: "grid", gridTemplateColumns: "minmax(0,0.95fr) minmax(0,1.05fr)",
+      <div className="proj-top" style={{ display: "grid", gridTemplateColumns: "minmax(0,0.85fr) minmax(0,1.15fr)",
         gap: "clamp(28px,5vw,72px)", alignItems: "center", marginTop: "clamp(26px,4vw,52px)" }}>
         <div>
           <Eyebrow theme={theme}>Book · Out now</Eyebrow>
@@ -128,22 +129,10 @@ function AtlasNegroniPage({ id, theme, onBack, onOpen }) {
             flavors and customs that form the identity of a place, and the drinks that bring us together.
           </p>
 
-          <div style={{ marginTop: "clamp(26px,3.2vw,38px)" }}>
-            <AtlasBuy theme={theme} />
-          </div>
         </div>
 
-        <div className="proj-top-media" style={{ position: "relative", maxWidth: 520, width: "100%", justifySelf: "center" }}>
-          <img src={ATLAS_COVER} alt="Atlas Negroni book cover — a negroni on a salt flat"
-            style={{ width: "100%", maxWidth: 520, margin: "0 auto", height: "auto", display: "block", borderRadius: 3,
-              border: `1px solid ${theme.line}` }} />
-          <a href={ATLAS_IG} target="_blank" rel="noopener noreferrer"
-            style={{ position: "absolute", left: 14, top: 14, textDecoration: "none",
-              fontFamily: theme.fontMono, fontSize: 10.5, letterSpacing: "0.14em", textTransform: "uppercase",
-              padding: "8px 14px", borderRadius: 999, background: "rgba(12,14,16,0.55)", color: "#fff",
-              backdropFilter: "blur(6px)" }}>
-            @atlasnegroni
-          </a>
+        <div>
+          <AtlasBuy theme={theme} />
         </div>
       </div>
 
